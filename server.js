@@ -11,7 +11,7 @@ const formidable = require("express-formidable");
 const { MongoClient, ObjectId } = require("mongodb");
 
 const PORT = Number(process.env.PORT) || 3000;
-const MONGO_URI = process.env.MONGODB_URI || "mongodb://127.0.0.1:27017";
+const MONGO_URI = process.env.MONGODB_URI || "mongodb+srv://hkmu:hkmu@cluster0.jhfgcoh.mongodb.net/";
 const DB_NAME = process.env.MONGODB_DB || "comp3810sef_group20";
 const SESSION_SECRET =
     process.env.SESSION_SECRET || "comp3810sef-group20-local-session-secret";
@@ -27,7 +27,7 @@ let freight;
 let inventory;
 
 app.set("view engine", "ejs");
-app.set("views", path.join(__dirname, "lms-ejs-src", "views"));
+app.set("views", path.join(__dirname, "views"));
 app.engine("ejs", ejs.__express);
 
 app.use(
@@ -51,7 +51,7 @@ app.use((req, res, next) => {
     }
     return next();
 });
-app.use(express.static(path.join(__dirname, "lms-ejs-src", "public")));
+app.use(express.static(path.join(__dirname, "public")));
 
 function asyncRoute(handler) {
     return function (req, res, next) {
