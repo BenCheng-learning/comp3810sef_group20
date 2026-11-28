@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Inventory Item · Logistics Management System</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="/dashboard">
+        <span>Logistics Management System</span>
+      </a>
+      <nav class="side-menu">
+        <a class="side-link" href="/dashboard">Dashboard</a>
+        <a class="side-link" href="/freight">Freight Order Management</a>
+        <a class="side-link active" href="/inventory">Inventory Management</a>
+        <a class="side-link" href="/scheduling">Shipment Scheduling</a>
+        <a class="side-link" href="/tracking">Package Tracking</a>
+        <a class="side-link" href="/reporting">Reporting</a>
+      </nav>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <span class="user-chip">Welcome, <strong><%= user.username %></strong></span>
+        <a class="logout-link" href="/logout">Logout</a>
+      </header>
+
+      <main class="content">
+        <h1 class="page-title">Edit Inventory Item</h1>
+        <p class="page-sub">Update stock details for <%= item.productName %></p>
+
+        <div class="card">
+          <form action="/inventory/update" method="POST">
+            <input type="hidden" name="_id" value="<%= item._id %>">
+
+            <div class="form-grid">
+              <div class="form-item">
+                <label for="sku">SKU</label>
+                <input class="form-control" type="text" id="sku" name="sku"
+                       value="<%= item.sku %>" required>
+              </div>
+              <div class="form-item">
+                <label for="productName">Product Name</label>
+                <input class="form-control" type="text" id="productName" name="productName"
+                       value="<%= item.productName %>" required>
+              </div>
+              <div class="form-item">
+                <label for="category">Category</label>
+                <select class="form-control" id="category" name="category">
+                  <% ['Electronics', 'Food', 'Clothing', 'Furniture', 'Other'].forEach(function (category) { %>
+                    <option value="<%= category %>" <%= item.category === category ? 'selected' : '' %>><%= category %></option>
+                  <% }); %>
+                </select>
+              </div>
+              <div class="form-item">
+                <label for="location">Location</label>
+                <input class="form-control" type="text" id="location" name="location"
+                       value="<%= item.location %>" required>
+              </div>
+              <div class="form-item">
+                <label for="quantity">Quantity</label>
+                <input class="form-control" type="number" id="quantity" name="quantity"
+                       step="1" min="0" value="<%= item.quantity %>" required>
+              </div>
+              <div class="form-item">
+                <label for="minStock">Minimum Stock</label>
+                <input class="form-control" type="number" id="minStock" name="minStock"
+                       step="1" min="0" value="<%= item.minStock %>" required>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Save Changes</button>
+              <a class="btn btn-ghost" href="/inventory">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
