@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In · Logistics Management System</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="auth-page">
+  <div class="form-wrap">
+    <h1>Sign In</h1>
+
+    <% if (message) { %>
+      <div class="form-error"><%= message %></div>
+    <% } %>
+
+    <form action="/login" method="POST">
+      <div class="form-item">
+        <label for="email">Email</label>
+        <input class="form-control" type="email" id="email" name="email"
+               placeholder="Please enter your email" required autofocus>
+      </div>
+
+      <div class="form-item">
+        <label for="password">Password</label>
+        <input class="form-control" type="password" id="password" name="password"
+               placeholder="Please enter your password" required>
+      </div>
+
+      <button class="btn btn-primary" type="submit">Sign In</button>
+    </form>
+
+    <div class="auth-link">
+      Don't have an account? <a href="/register">Sign up</a>
+    </div>
+  </div>
+</body>
+</html>

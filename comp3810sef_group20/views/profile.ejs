@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Management · Logistics Management System</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="/dashboard">
+        <span>Logistics Management System</span>
+      </a>
+      <nav class="side-menu">
+        <a class="side-link" href="/dashboard">Dashboard</a>
+        <a class="side-link" href="/freight">Freight Order Management</a>
+        <a class="side-link" href="/inventory">Inventory Management</a>
+        <a class="side-link" href="/scheduling">Shipment Scheduling</a>
+        <a class="side-link" href="/tracking">Package Tracking</a>
+        <a class="side-link" href="/reporting">Reporting</a>
+      </nav>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <span class="user-chip">Welcome, <strong><%= user.username %></strong></span>
+        <a class="logout-link" href="/logout">Logout</a>
+      </header>
+
+      <main class="content">
+        <h1 class="page-title">Profile Management</h1>
+
+        <div class="card">
+          <h3 class="card-title" style="color: var(--primary);">Personal information</h3>
+          <div class="profile-grid">
+            <div class="profile-item">
+              <div class="label">Username</div>
+              <div class="value"><%= user.username %></div>
+            </div>
+            <div class="profile-item">
+              <div class="label">Email</div>
+              <div class="value"><%= user.email || 'Not Set' %></div>
+            </div>
+            <div class="profile-item">
+              <div class="label">Account Status</div>
+              <div class="value"><%= user.status || 'Active' %></div>
+            </div>
+            <div class="profile-item">
+              <div class="label">First Name</div>
+              <div class="value"><%= user.firstName || 'Not Set' %></div>
+            </div>
+            <div class="profile-item">
+              <div class="label">Phone</div>
+              <div class="value"><%= user.phone || 'Not Set' %></div>
+            </div>
+            <div class="profile-item">
+              <div class="label">Address</div>
+              <div class="value"><%= user.address || 'Not Set' %></div>
+            </div>
+            <div class="profile-item">
+              <div class="label">Registration Date</div>
+              <div class="value"><%= user.regDate || 'Not Set' %></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
