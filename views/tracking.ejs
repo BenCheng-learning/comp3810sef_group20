@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Package Tracking · Logistics Management System</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="/dashboard">
+        <span>Logistics Management System</span>
+      </a>
+      <nav class="side-menu">
+        <a class="side-link" href="/dashboard">Dashboard</a>
+        <a class="side-link" href="/freight">Freight Order Management</a>
+        <a class="side-link" href="/inventory">Inventory Management</a>
+        <a class="side-link" href="/scheduling">Shipment Scheduling</a>
+        <a class="side-link active" href="/tracking">Package Tracking</a>
+        <a class="side-link" href="/reporting">Reporting</a>
+      </nav>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <span class="user-chip">Welcome, <strong><%= user.username %></strong></span>
+        <a class="logout-link" href="/logout">Logout</a>
+      </header>
+
+      <main class="content">
+        <h1 class="page-title">Package Tracking</h1>
+
+        <div class="card">
+          <form class="toolbar" action="/tracking" method="GET">
+            <input class="form-control" type="text" name="keyword"
+                   placeholder="Search by order number"
+                   value="<%= typeof keyword !== 'undefined' ? keyword : '' %>">
+            <button class="btn btn-ghost" type="submit">Track</button>
+            <a class="btn btn-ghost" href="/tracking">Reset</a>
+          </form>
+        </div>
+
+        <% if (typeof activeCargo !== 'undefined' && activeCargo) {
+             var stages = ['Pending', 'In Transit', 'Delivered'];
+             var stageIndex = stages.indexOf(activeCargo.status);
+        %>
+        <div class="card">
+          <h3 class="card-title">Tracking: <%= activeCargo.orderNumber %></h3>
+          <p class="page-sub"><%= activeCargo.customerName %> to <%= activeCargo.destination %> · <%= activeCargo.date %></p>
+
+          <div class="track-steps">
+            <% stages.forEach(function (stage, i) {
+                 var cls = 'track-step';
+                 if (i < stageIndex) cls += ' done';
+                 else if (i === stageIndex) cls += ' current';
+            %>
+              <div class="<%= cls %>">
+                <div class="track-dot"><%= i + 1 %></div>
+                <div class="track-label"><%= stage %></div>
+              </div>
+              <% if (i < stages.length - 1) { %><div class="track-line"></div><% } %>
+            <% }); %>
+          </div>
+        </div>
+        <% } %>
+
+        <div class="card" style="padding:0; overflow:hidden;">
+          <% if (cargos.length === 0) { %>
+            <div class="empty-inline">No packages found.</div>
+          <% } else { %>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Order Number</th>
+                    <th>Customer Name</th>
+                    <th>Destination</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <% cargos.forEach(function (cargo) {
+                       var badge = 'badge-pending';
+                       if (cargo.status === 'In Transit') badge = 'badge-intransit';
+                       else if (cargo.status === 'Delivered') badge = 'badge-delivered';
+                  %>
+                  <tr>
+                    <td><%= cargo.orderNumber %></td>
+                    <td><%= cargo.customerName %></td>
+                    <td><%= cargo.destination %></td>
+                    <td><span class="badge <%= badge %>"><%= cargo.status %></span></td>
+                    <td><%= cargo.date %></td>
+                    <td>
+                      <div class="row-actions">
+                        <a class="btn btn-ghost" href="/tracking?keyword=<%= cargo.orderNumber %>">Track</a>
+                      </div>
+                    </td>
+                  </tr>
+                  <% }); %>
+                </tbody>
+              </table>
+            </div>
+          <% } %>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

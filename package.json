@@ -1,0 +1,19 @@
+{
+    "name": "comp3810sef_group20",
+    "description": "Logistic Management",
+    "author": "Group20",
+    "version": "0.0.1",
+    "dependencies": {
+        "ejs": "*",
+        "express": "*",
+        "express-formidable": "*",
+        "mongodb": "6.9.0",
+        "nodemon": "*",
+        "cookie-session": "*",
+        "bcryptjs": "*"
+    },
+    "engine": "node >= 18.0.0",
+    "scripts": {
+        "start": "node server"
+    }
+}
