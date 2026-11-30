@@ -60,6 +60,20 @@ comp3810sef_group20/
 ├── package.json       // compulsory - project metadata and dependencies
 ├── public/            // static resources
 │   └── style.css
+├── views/            // static resources
+│   └── dashboard.ejs
+│   └── freightCreate.ejs
+│   └── freightEdit.ejs
+│   └── freightList.ejs
+│   └── info.ejs
+│   └── inventory.ejs
+│   └── inventoryEdit.ejs
+│   └── login.ejs
+│   └── profile.ejs
+│   └── register.ejs
+│   └── reporting.ejs
+│   └── scheduling.ejs
+│   └── tracking.ejs
 └── README.md          // compulsory - this file
 ```
 
