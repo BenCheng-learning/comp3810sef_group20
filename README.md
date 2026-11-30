@@ -41,12 +41,12 @@ The UI is rendered with **EJS templates** and a shared "Business Blue" admin the
 
 | Member | Work role |
 |--------|-----------|
-| _(Name 1)_ | Project leader / server core (Express routing, database connection) |
-| _(Name 2)_ | Authentication module (register / login / session / password hashing) |
-| _(Name 3)_ | Freight order CRUD pages and logic |
-| _(Name 4)_ | Inventory CRUD pages and logic |
-| _(Name 5)_ | RESTful APIs and CURL testing |
-| _(Name 6)_ | UI design (EJS templates + CSS theme) and deployment |
+| CHENG Yin Chi | Project leader / README part |
+| LI Yu Siu | UI Design (style.css) and deployment|
+| HO Pak Hey | Primary Designer of server.js |
+| TAM Kit Hung | Primary Designer of package.json |
+| LI Ming Ze | System testing and Present |
+| TING Ka Ho | System testing and Present|
 
 ---
 
