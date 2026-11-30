@@ -153,7 +153,7 @@ pre-register these accounts (fill in before submission):
 
 | Email | Password | Purpose |
 |-------|----------|---------|
-| demo@group20.com | _(fill in)_ | Demo account with sample data |
+| s1388226@live.hkmu.edu.hk | 13882263 | Demo account with sample data |
 | _(any valid email)_ | _(chosen at sign-up)_ | Any self-registered account |
 
 **Sign-in steps**
